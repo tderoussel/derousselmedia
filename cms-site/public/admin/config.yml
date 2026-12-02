@@ -188,10 +188,12 @@ collections:
       - { name: width, label: 'Original width (optional)', widget: number, required: false, value_type: int }
       - { name: height, label: 'Original height (optional)', widget: number, required: false, value_type: int }
 
-  # 4. FILMS / VIDEOS
+  # 4. JOURNALISM REEL (folder stays "films"; the old "commercial" slot became
+  #    the Videography Work collection below)
   - name: films
-    label: Films & reels
-    label_singular: Film
+    label: Journalism reel
+    label_singular: Journalism reel
+    description: 'The broadcast journalism reel at the top of the Film area (one video). To add any other video, use Videography Work.'
     folder: cms-site/src/content/films
     create: true
     delete: true
@@ -202,15 +204,8 @@ collections:
     sortable_fields: [order, title]
     fields:
       - { name: title, label: 'Title', widget: string, required: true, hint: 'For internal reference, e.g. "Broadcast Journalism Reel".' }
-      - name: section
-        label: 'Section anchor'
-        widget: select
-        required: true
-        options:
-          - { label: 'Journalism (top film slot)', value: journalism }
-          - { label: 'Commercial (bottom film slot)', value: commercial }
-        hint: 'Where this film appears on the page. Each anchor accepts one film.'
-      - { name: eyebrow, label: 'Small label above heading', widget: string, default: '005 / Broadcast Journalism' }
+      - { name: section, label: 'Section anchor', widget: hidden, default: journalism }
+      - { name: eyebrow, label: 'Small label above heading', widget: string, default: '006 / Broadcast Journalism' }
       - { name: headingPrefix, label: 'Heading: roman text before italic word', widget: string, required: false }
       - { name: headingItalic, label: 'Heading: italicized word', widget: string, required: false }
       - { name: headingSuffix, label: 'Heading: roman text after italic word', widget: string, required: false }
@@ -220,9 +215,45 @@ collections:
         widget: file
         required: true
         hint: 'Paste a YouTube/Vimeo URL (recommended) OR upload a local MP4 under 25 MB (the Cloudflare per-file limit).'
-      - { name: videoUrlHd, label: 'Optional HD rendition (1080p)', widget: file, required: false, hint: 'Optional. A 1080p file for desktop — keep it under 25 MB (Cloudflare limit); for larger HD, use a YouTube/Vimeo URL above instead.' }
-      - { name: poster, label: 'Poster image (required for local video)', widget: image, required: false }
+        media_library: { config: { max_file_size: 26214400 } }
+      - { name: videoUrlHd, label: 'Optional HD rendition (1080p)', widget: file, required: false, hint: 'Optional. A 1080p file for desktop — keep it under 25 MB (Cloudflare limit); for larger HD, use a YouTube/Vimeo URL above instead.', media_library: { config: { max_file_size: 26214400 } } }
+      - { name: poster, label: 'Poster image (required for local video)', widget: image, required: false, media_library: { config: { max_file_size: 26214400 } } }
       - { name: order, label: 'Order', widget: number, default: 100, value_type: int }
+
+  # 4b. VIDEOGRAPHY WORK — any number of videos, shown together in one section.
+  #     The section and its "videography" menu link appear once there is at
+  #     least one video. 26214400 bytes = 25 MiB, the Cloudflare per-file limit
+  #     (a bigger file would fail every deploy); keep in sync with
+  #     src/lib/video.ts and scripts/prune-oversize.mjs.
+  - name: videography
+    label: Videography Work
+    label_singular: Video
+    description: 'Every video here shows in the "Videography Work" section of the site, lowest Order number first. Add as many as you like.'
+    folder: cms-site/src/content/videography
+    create: true
+    delete: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    summary: '{{order | default(100)}} · {{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: 'Title', widget: string, required: true, hint: 'Shown under the video, e.g. "Spec commercial — Adidas".' }
+      - { name: description, label: 'Short description (optional)', widget: text, required: false, hint: 'One or two sentences shown under the title.' }
+      - { name: videoLink, label: 'YouTube or Vimeo link', widget: string, required: false, hint: 'Best option. Paste the link to the video, e.g. https://www.youtube.com/watch?v=… or https://vimeo.com/… — unlisted videos work too. Fill in this OR the upload below.' }
+      - name: videoFile
+        label: '…or upload a video file (MP4, under 25 MB)'
+        widget: file
+        required: false
+        hint: 'Only if the video is not on YouTube or Vimeo. The site cannot hold files over 25 MB; for a longer video, put it on YouTube (Unlisted is fine) and paste the link above instead.'
+        media_library: { config: { max_file_size: 26214400 } }
+      - name: poster
+        label: 'Thumbnail image (optional)'
+        widget: image
+        required: false
+        hint: 'Only for an uploaded video file: the still shown before it plays. YouTube and Vimeo show their own.'
+        media_library: { config: { max_file_size: 26214400 } }
+      - { name: order, label: 'Order', widget: number, default: 100, value_type: int, required: false, hint: 'Lower numbers appear first. Use 10, 20, 30… so you can slot a new video in between.' }
 
   # 5. ABOUT (single file)
   - name: pages

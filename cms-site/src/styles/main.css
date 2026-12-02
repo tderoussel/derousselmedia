@@ -603,6 +603,102 @@ a { color: inherit; text-decoration: none; }
   background: #000;
   border: 1px solid var(--c-line);
 }
+/* YouTube / Vimeo embeds: same 16:9 frame as the native player. */
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--c-line);
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* A link that can't be embedded (not YouTube, Vimeo or a video file). */
+.video-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--c-bg-rise);
+  border: 1px solid var(--c-line);
+}
+.video-link img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity var(--t-base) var(--ease);
+}
+.video-link-label {
+  position: relative;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-bg);
+  background: var(--c-accent);
+  padding: 0.7rem 1.2rem;
+}
+.video-link:hover img,
+.video-link:focus-visible img { opacity: 0.8; }
+
+/* Videography Work: one video full width; two or more in two columns.
+   With an odd count the first video runs full width as the lead piece. */
+.video-grid {
+  list-style: none;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2.5vw, 2.5rem);
+}
+.video-card { min-width: 0; }
+.video-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.video-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: baseline;
+  margin-top: 1.1rem;
+}
+.video-num {
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  color: var(--c-fg-mute);
+  letter-spacing: 0.08em;
+}
+.video-title {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--c-fg);
+  font-variation-settings: "opsz" 60, "SOFT" 60, "WONK" 0;
+}
+.video-desc {
+  grid-column: 2;
+  margin: 0.5rem 0 0;
+  max-width: 60ch;
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: var(--c-fg-soft);
+}
 
 /* ============================================================ About */
 .about {

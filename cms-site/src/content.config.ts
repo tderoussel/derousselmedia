@@ -75,8 +75,28 @@ const films = defineCollection({
     // field as an explicit `null`, which `.optional()` would reject at build time.
     videoUrlHd: z.string().nullish().describe('Optional high-quality rendition for local files'),
     poster: z.string().nullish().describe('Poster image path (required for local files, optional for YouTube/Vimeo)'),
-    section: z.string().describe('HTML id for the section anchor, e.g. "journalism" or "commercial"'),
+    // Only "journalism" is rendered now. The old "commercial" slot became the
+    // Videography Work section (the `videography` collection below).
+    section: z.string().describe('HTML id for the section anchor: "journalism"'),
     order: z.number().int().default(100),
+  }),
+});
+
+// Videography Work: any number of videos, shown together in one section.
+// Each entry has a YouTube/Vimeo link OR an uploaded file; entries with neither
+// are skipped at render time (see src/lib/video.ts), never a build failure.
+// Every optional field is `.nullish()` because the CMS writes blanks as null,
+// and `order` falls back to 100 when it is cleared, so a half-filled entry can't
+// fail the build and freeze the live site.
+const videography = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/videography' }),
+  schema: z.object({
+    title: z.coerce.string(),
+    description: z.string().nullish(),
+    videoLink: z.string().nullish().describe('YouTube or Vimeo link'),
+    videoFile: z.string().nullish().describe('Uploaded video file, e.g. /uploads/clip.mp4 (under 25 MB)'),
+    poster: z.string().nullish().describe('Thumbnail for an uploaded file'),
+    order: z.number().int().nullish().transform((v) => v ?? 100),
   }),
 });
 
@@ -113,4 +133,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { sports, landscape, misc, events, films, pages };
+export const collections = { sports, landscape, misc, events, films, videography, pages };
