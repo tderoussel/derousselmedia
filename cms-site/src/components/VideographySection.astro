@@ -1,0 +1,71 @@
+---
+// "Videography Work": every video from the Videography Work collection in the
+// CMS, in Order. One video plays full width; two or more sit in a two-column
+// grid, and with an odd count the first one runs full width as the lead piece.
+import SectionHeader from './SectionHeader.astro';
+import { videoMimeType, type VideographyItem } from '../lib/video';
+
+interface Props {
+  videos: VideographyItem[];
+}
+
+const { videos } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="video-section videography" id="videography" aria-labelledby="videography-heading">
+  <SectionHeader
+    eyebrow="007 / Videography"
+    headingHtml="<em>Videography</em>&nbsp;Work"
+    lede="Selected video work — from concept and cinematography to the final edit."
+    id="videography-heading"
+  />
+
+  <ol class="video-grid" role="list">
+    {videos.map((item, i) => {
+      const label = `${item.title} — video by Alex DeRoussel`;
+      const { video, poster } = item;
+      return (
+        <li class="video-card">
+          {video.kind === 'embed' && (
+            <div class="video-embed">
+              <iframe
+                src={video.embedUrl}
+                title={label}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          )}
+          {video.kind === 'file' && (
+            <video
+              class="video-player"
+              controls
+              playsinline
+              preload={poster ? 'none' : 'metadata'}
+              poster={poster ?? undefined}
+              aria-label={label}
+            >
+              {/* With no thumbnail, load just enough to show the first frame. */}
+              <source src={poster ? video.src : `${video.src}#t=0.1`} type={videoMimeType(video.src)} />
+              Your browser does not support HTML5 video.
+              <a href={video.src} download>Download the file</a>.
+            </video>
+          )}
+          {video.kind === 'link' && (
+            <a class="video-link" href={video.href} target="_blank" rel="noopener" aria-label={`${label} (opens in a new tab)`}>
+              {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+              <span class="video-link-label">Watch the video &#8599;</span>
+            </a>
+          )}
+          <div class="video-meta">
+            <span class="video-num">{pad(i + 1)}</span>
+            <h3 class="video-title">{item.title}</h3>
+            {item.description && <p class="video-desc">{item.description}</p>}
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</section>

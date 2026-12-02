@@ -32,7 +32,8 @@ You're done with setup. From now on, just go to **derousselmedia.com/admin/** wh
 | **Sports photos** | Your sports photography | The "Sports Photography" section |
 | **Landscape photos** | Your landscape work | The "Landscape" section |
 | **Miscellaneous photos** | Anything that doesn't fit | The "Miscellaneous" section |
-| **Films & reels** | Videos (journalism reel, commercial) | The two video sections |
+| **Journalism reel** | Your broadcast journalism reel (one video) | The "Broadcast Reel" section |
+| **Videography Work** | Any other videos — as many as you like | The "Videography Work" section |
 | **Pages → About page** | Your bio and details | The About section |
 | **Pages → Site settings** | Tagline, hero photos, contact info, IG link | Everywhere those things appear |
 
@@ -62,41 +63,31 @@ Exactly the same as Sports — pick the matching collection in the left sidebar.
 
 ---
 
-## Add a video — local file (under 50 MB)
+## Add a video to Videography Work
 
-If your video is **under 50 MB** (typical for a short reel exported at 720p H.264), you can upload it directly.
+**Videography Work** holds as many videos as you like. The section, and its "videography" link in the menu, appear on the site as soon as it has at least one video.
 
-1. Click **Films & reels** in the sidebar → **"New Film"**.
-2. **Title**: internal name, e.g. "2025 Hockey Reel".
-3. **Section anchor**: choose which slot to replace —
-   - "Journalism (top film slot)" replaces the broadcast journalism reel
-   - "Commercial (bottom film slot)" replaces the Adidas commercial spot
-   
-   (You can only have ONE video per slot. To add a third video later, ask your developer to add another slot.)
-4. **Heading parts** (eyebrow, prefix, italic word, suffix): control how the big editorial title above the video reads. Example: italic word = "Broadcast", suffix = "Reel" → renders as *Broadcast* Reel.
-5. **Description**: one short paragraph shown above the video.
-6. **Video URL or upload**: click **Choose an Existing Media** or upload a new MP4.
-7. **Poster image**: a still frame to show before the video plays. Upload a JPEG.
-8. Click **Publish**.
+1. Click **Videography Work** in the sidebar → **"New Video"**.
+2. **Title**: shown under the video, e.g. "Spec commercial — Adidas".
+3. **Short description** (optional): a sentence or two shown under the title.
+4. Add the video, one of two ways:
+   - **YouTube or Vimeo link** (best, any length): upload the video to YouTube (Unlisted is fine — only people with the link can find it) or Vimeo, copy its link and paste it in. These all work:
+     - `https://www.youtube.com/watch?v=abc123XYZ`
+     - `https://youtu.be/abc123XYZ` (and YouTube Shorts links)
+     - `https://vimeo.com/123456789` (including unlisted Vimeo links)
+   - **…or upload a video file**: an MP4 under **25 MB** (roughly a minute or two at 720p). The site can't hold bigger files, so the admin refuses them; put longer videos on YouTube or Vimeo instead. Add a **Thumbnail image** too, or the site shows the video's first frame.
+5. **Order**: lower numbers show first. Use 10, 20, 30… so you can slot a new video in between later.
+6. Click **Publish**. Refresh the site a minute or two later.
+
+One video plays full width. Two or more sit side by side, and with an odd number the first one runs full width as the lead piece.
+
+The site embeds YouTube and Vimeo players in a privacy-friendly way (youtube-nocookie.com and Vimeo's dnt=1 flag).
 
 ---
 
-## Add a video — YouTube or Vimeo (any size)
+## Replace the journalism reel
 
-If your video is **larger than 50 MB**, upload it to YouTube (Unlisted is fine — only people with the link can see it) or Vimeo first, then paste the URL.
-
-1. Upload your video to YouTube/Vimeo. Set visibility to **Unlisted** if you want it private to viewers who don't have the URL.
-2. Copy the standard share URL — for YouTube either form works:
-   - `https://www.youtube.com/watch?v=abc123XYZ`
-   - `https://youtu.be/abc123XYZ`
-   - For Vimeo: `https://vimeo.com/123456789`
-3. Back in the admin: **Films & reels** → **New Film**.
-4. Fill in title, section, heading parts, description as above.
-5. In the **Video URL or upload** field, **paste the YouTube/Vimeo URL instead of uploading a file**. (The field is labeled "file" but it accepts a URL string too — type or paste it in.)
-6. You don't need a poster image — YouTube/Vimeo provide their own.
-7. Click **Publish**.
-
-The site automatically detects YouTube/Vimeo URLs and embeds the player. (Privacy-friendly: uses youtube-nocookie.com and Vimeo's dnt=1 flag.)
+**Journalism reel** in the sidebar holds the broadcast reel at the top of the Film area (one video). Open it, replace the **Video URL or upload** (paste a YouTube/Vimeo link, or upload an MP4 under 25 MB), update the **Poster image** if you uploaded a file, and click **Publish**. For any other video, use **Videography Work** above.
 
 ---
 
@@ -189,10 +180,10 @@ Contact your developer with the photo's filename or description. Every change is
 
 ### Uploads fail or hang
 
-- Confirm the file is **under 20 MB for photos, 50 MB for videos**.
+- Confirm the file is **under 20 MB for photos, 25 MB for videos**.
 - Photos that are very wide (over 6000 px) can take a moment to upload — wait 30 seconds before re-trying.
 - If your internet is flaky, try again on a better connection.
-- For videos larger than 50 MB, use the **YouTube/Vimeo** route instead (see above).
+- For videos larger than 25 MB, use the **YouTube/Vimeo** route instead (see above).
 
 ### "Publish" button is greyed out
 

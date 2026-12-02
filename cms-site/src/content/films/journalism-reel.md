@@ -1,7 +1,7 @@
 ---
 title: "Broadcast Journalism Reel"
 section: "journalism"
-eyebrow: "005 / Broadcast Journalism"
+eyebrow: "006 / Broadcast Journalism"
 headingItalic: "Broadcast"
 headingSuffix: "Reel"
 description: "A condensed cut of broadcast journalism segments — reporting, hosting, and on-camera work."

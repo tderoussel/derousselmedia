@@ -1,11 +1,15 @@
 ---
 // Sticky top nav with mobile hamburger.
 // Interactivity provided by /main.js (the legacy script).
+// Links to sections that only render when they have content are shown only then,
+// so a removed video never leaves a menu link pointing at nothing.
 interface Props {
   hasPersonal?: boolean;
   hasEvents?: boolean;
+  hasJournalism?: boolean;
+  hasVideography?: boolean;
 }
-const { hasPersonal = false, hasEvents = false } = Astro.props;
+const { hasPersonal = false, hasEvents = false, hasJournalism = false, hasVideography = false } = Astro.props;
 ---
 <header class="site-header" id="top">
   <nav class="nav" aria-label="Primary">
@@ -24,8 +28,8 @@ const { hasPersonal = false, hasEvents = false } = Astro.props;
       <li><a href="#landscape">landscape</a></li>
       {hasPersonal && <li><a href="#misc">personal</a></li>}
       {hasEvents && <li><a href="#events">events</a></li>}
-      <li><a href="#journalism">journalism</a></li>
-      <li><a href="#commercial">commercial</a></li>
+      {hasJournalism && <li><a href="#journalism">journalism</a></li>}
+      {hasVideography && <li><a href="#videography">videography</a></li>}
       <li><a href="#about">about</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>

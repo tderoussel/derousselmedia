@@ -10,10 +10,12 @@ import SectionHeader from '../components/SectionHeader.astro';
 import Gallery from '../components/Gallery.astro';
 import TypeBreaker from '../components/TypeBreaker.astro';
 import VideoSection from '../components/VideoSection.astro';
+import VideographySection from '../components/VideographySection.astro';
 import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Lightbox from '../components/Lightbox.astro';
+import { toVideographyItems } from '../lib/video';
 
 // Pull collections.
 const sportsRaw = await getCollection('sports');
@@ -21,6 +23,7 @@ const landscapeRaw = await getCollection('landscape');
 const miscRaw = await getCollection('misc');
 const eventsRaw = await getCollection('events');
 const filmsRaw = await getCollection('films');
+const videographyRaw = await getCollection('videography');
 
 // Sort by `order` then by `id` for stable secondary order.
 const byOrder = <T extends { id: string; data: { order: number } }>(arr: T[]) =>
@@ -31,6 +34,8 @@ const landscape = byOrder(landscapeRaw);
 const misc = byOrder(miscRaw);
 const events = byOrder(eventsRaw);
 const films = byOrder(filmsRaw);
+// Only entries with a playable video; the section and its menu link show only when this is non-empty.
+const videography = toVideographyItems(byOrder(videographyRaw));
 
 // Map entries → gallery photo props.
 const toGalleryPhoto = (e: typeof sports[number]) => ({
@@ -86,7 +91,6 @@ const heroRotation = (settings.heroRotation && settings.heroRotation.length > 0)
     ];
 
 const journalismFilm = films.find((f) => f.data.section === 'journalism');
-const commercialFilm = films.find((f) => f.data.section === 'commercial');
 
 const aboutLede = about.aboutLede ?? 'Alex DeRoussel is a videographer, photographer, and broadcast journalist working in sports, landscape, and commercial film. He shoots college athletics, on-the-ground reporting, and concept-led commercial spots, with an eye for available light and the quiet moments around the action.';
 ---
@@ -97,7 +101,12 @@ const aboutLede = about.aboutLede ?? 'Alex DeRoussel is a videographer, photogra
   heroImage={heroRotation[0]?.image}
   heroImageHasVariants={heroRotation[0]?.hasResponsiveVariants}
 >
-  <SiteHeader hasPersonal={misc.length > 0} hasEvents={events.length > 0} />
+  <SiteHeader
+    hasPersonal={misc.length > 0}
+    hasEvents={events.length > 0}
+    hasJournalism={!!journalismFilm}
+    hasVideography={videography.length > 0}
+  />
 
   <main>
     <Hero
@@ -117,7 +126,7 @@ const aboutLede = about.aboutLede ?? 'Alex DeRoussel is a videographer, photogra
       miscCount={misc.length}
       eventsCount={events.length}
       hasJournalism={!!journalismFilm}
-      hasCommercial={!!commercialFilm}
+      videographyCount={videography.length}
     />
 
     {sports.length > 0 && (
@@ -199,7 +208,7 @@ const aboutLede = about.aboutLede ?? 'Alex DeRoussel is a videographer, photogra
       </section>
     )}
 
-    {(journalismFilm || commercialFilm) && <TypeBreaker label="Film" />}
+    {(journalismFilm || videography.length > 0) && <TypeBreaker label="Film" />}
 
     {journalismFilm && (
       <VideoSection
@@ -214,18 +223,7 @@ const aboutLede = about.aboutLede ?? 'Alex DeRoussel is a videographer, photogra
       />
     )}
 
-    {commercialFilm && (
-      <VideoSection
-        id="commercial"
-        eyebrow={commercialFilm.data.eyebrow}
-        headingHtml={`${commercialFilm.data.headingPrefix ?? ''}${commercialFilm.data.headingItalic ? ` <em>${commercialFilm.data.headingItalic}</em>` : ''}${commercialFilm.data.headingSuffix ? `&nbsp;${commercialFilm.data.headingSuffix}` : ''}`.trim()}
-        description={commercialFilm.data.description}
-        videoUrl={commercialFilm.data.videoUrl}
-        videoUrlHd={commercialFilm.data.videoUrlHd}
-        poster={commercialFilm.data.poster}
-        ariaLabel={`${commercialFilm.data.title} by Alex DeRoussel`}
-      />
-    )}
+    {videography.length > 0 && <VideographySection videos={videography} />}
 
     {aboutEntry && (
       <About

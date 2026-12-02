@@ -5,10 +5,10 @@ interface Props {
   miscCount: number;
   eventsCount: number;
   hasJournalism: boolean;
-  hasCommercial: boolean;
+  videographyCount: number;
 }
 
-const { sportsCount, landscapeCount, miscCount, eventsCount, hasJournalism, hasCommercial } = Astro.props;
+const { sportsCount, landscapeCount, miscCount, eventsCount, hasJournalism, videographyCount } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // Only list sections that actually have content; number them sequentially.
@@ -18,7 +18,7 @@ const items = [
   { href: '#misc', name: 'Personal', count: pad(miscCount), show: miscCount > 0 },
   { href: '#events', name: 'Events', count: pad(eventsCount), show: eventsCount > 0 },
   { href: '#journalism', name: 'Journalism', count: 'Reel', show: hasJournalism },
-  { href: '#commercial', name: 'Commercial', count: 'Spot', show: hasCommercial },
+  { href: '#videography', name: 'Videography', count: pad(videographyCount), show: videographyCount > 0 },
 ].filter((i) => i.show);
 ---
 <section class="work-index" id="work" aria-labelledby="work-heading">
