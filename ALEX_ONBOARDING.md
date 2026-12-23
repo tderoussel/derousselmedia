@@ -71,11 +71,11 @@ Exactly the same as Sports — pick the matching collection in the left sidebar.
 2. **Title**: shown under the video, e.g. "Spec commercial — Adidas".
 3. **Short description** (optional): a sentence or two shown under the title.
 4. Add the video, one of two ways:
-   - **YouTube or Vimeo link** (best, any length): upload the video to YouTube (Unlisted is fine — only people with the link can find it) or Vimeo, copy its link and paste it in. These all work:
+   - **YouTube or Vimeo link** (any length): upload the video to YouTube (Unlisted is fine — only people with the link can find it) or Vimeo, copy its link and paste it in. These all work:
      - `https://www.youtube.com/watch?v=abc123XYZ`
      - `https://youtu.be/abc123XYZ` (and YouTube Shorts links)
      - `https://vimeo.com/123456789` (including unlisted Vimeo links)
-   - **…or upload a video file**: an MP4 under **25 MB** (roughly a minute or two at 720p). The site can't hold bigger files, so the admin refuses them; put longer videos on YouTube or Vimeo instead. Add a **Thumbnail image** too, or the site shows the video's first frame.
+   - **…or upload a video file**: an MP4 up to **500 MB**. Export it as H.264 at 1080p, and name the file with only letters, numbers and dashes, like `spec-ad.mp4`. Click **Browse**, pick **Cloudflare R2**, click **Upload**, then **Insert**. The first time on each computer it asks for a **Secret Access Key**: paste the one you were given. Keep the page open until the upload finishes. Add a **Thumbnail image** too, or the site shows the video's first frame.
 5. **Order**: lower numbers show first. Use 10, 20, 30… so you can slot a new video in between later.
 6. Click **Publish**. Refresh the site a minute or two later.
 
@@ -87,7 +87,7 @@ The site embeds YouTube and Vimeo players in a privacy-friendly way (youtube-noc
 
 ## Replace the journalism reel
 
-**Journalism reel** in the sidebar holds the broadcast reel at the top of the Film area (one video). Open it, replace the **Video URL or upload** (paste a YouTube/Vimeo link, or upload an MP4 under 25 MB), update the **Poster image** if you uploaded a file, and click **Publish**. For any other video, use **Videography Work** above.
+**Journalism reel** in the sidebar holds the broadcast reel at the top of the Film area (one video). Open it, replace the **Video URL or upload** (paste a YouTube/Vimeo link, or upload an MP4 up to 500 MB), update the **Poster image** if you uploaded a file, and click **Publish**. For any other video, use **Videography Work** above.
 
 ---
 
@@ -180,10 +180,10 @@ Contact your developer with the photo's filename or description. Every change is
 
 ### Uploads fail or hang
 
-- Confirm the file is **under 20 MB for photos, 25 MB for videos**.
+- Confirm the file is **under 20 MB for photos, 500 MB for videos**.
 - Photos that are very wide (over 6000 px) can take a moment to upload — wait 30 seconds before re-trying.
 - If your internet is flaky, try again on a better connection.
-- For videos larger than 25 MB, use the **YouTube/Vimeo** route instead (see above).
+- For videos larger than 500 MB, use the **YouTube/Vimeo** route instead (see above).
 
 ### "Publish" button is greyed out
 

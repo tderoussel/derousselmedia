@@ -214,17 +214,29 @@ collections:
         label: 'Video URL or upload'
         widget: file
         required: true
-        hint: 'Paste a YouTube/Vimeo URL (recommended) OR upload a local MP4 under 25 MB (the Cloudflare per-file limit).'
-        media_library: { config: { max_file_size: 26214400 } }
-      - { name: videoUrlHd, label: 'Optional HD rendition (1080p)', widget: file, required: false, hint: 'Optional. A 1080p file for desktop — keep it under 25 MB (Cloudflare limit); for larger HD, use a YouTube/Vimeo URL above instead.', media_library: { config: { max_file_size: 26214400 } } }
+        hint: 'Upload an MP4 up to 500 MB, or paste a YouTube/Vimeo URL. Name the file with only letters, numbers and dashes.'
+        # Videos go to Cloudflare R2, not into the repo: Cloudflare Pages refuses
+        # any file over 25 MiB, and GitHub refuses CMS uploads not much bigger.
+        # The site serves them at /media/ (functions/media/[[path]].js). The access
+        # key ID is public by design; the secret key is typed in once per browser.
+        media_libraries: &video_storage
+          default: false
+          all: { max_file_size: 500000000 } # 500 MB
+          cloudflare_r2:
+            account_id: 7b91bb41c7f61f8223551bd16736954d
+            bucket: derousselmedia-media
+            access_key_id: REPLACE_WITH_R2_ACCESS_KEY_ID
+            public_url: https://www.derousselmedia.com/media
+      - { name: videoUrlHd, label: 'Optional HD rendition (1080p)', widget: file, required: false, hint: 'Optional. A 1080p MP4 for desktop, up to 500 MB.', media_libraries: *video_storage }
       - { name: poster, label: 'Poster image (required for local video)', widget: image, required: false, media_library: { config: { max_file_size: 26214400 } } }
       - { name: order, label: 'Order', widget: number, default: 100, value_type: int }
 
   # 4b. VIDEOGRAPHY WORK — any number of videos, shown together in one section.
   #     The section and its "videography" menu link appear once there is at
-  #     least one video. 26214400 bytes = 25 MiB, the Cloudflare per-file limit
-  #     (a bigger file would fail every deploy); keep in sync with
-  #     src/lib/video.ts and scripts/prune-oversize.mjs.
+  #     least one video. Uploaded videos go to R2 (see video_storage above).
+  #     Images still go into the repo, so they keep the 25 MiB Cloudflare Pages
+  #     limit (26214400 bytes; a bigger file would fail every deploy). Keep that in
+  #     sync with src/lib/video.ts and scripts/prune-oversize.mjs.
   - name: videography
     label: Videography Work
     label_singular: Video
@@ -240,13 +252,13 @@ collections:
     fields:
       - { name: title, label: 'Title', widget: string, required: true, hint: 'Shown under the video, e.g. "Spec commercial — Adidas".' }
       - { name: description, label: 'Short description (optional)', widget: text, required: false, hint: 'One or two sentences shown under the title.' }
-      - { name: videoLink, label: 'YouTube or Vimeo link', widget: string, required: false, hint: 'Best option. Paste the link to the video, e.g. https://www.youtube.com/watch?v=… or https://vimeo.com/… — unlisted videos work too. Fill in this OR the upload below.' }
+      - { name: videoLink, label: 'YouTube or Vimeo link', widget: string, required: false, hint: 'Paste the link to the video, e.g. https://www.youtube.com/watch?v=… or https://vimeo.com/… — unlisted videos work too. Fill in this OR the upload below.' }
       - name: videoFile
-        label: '…or upload a video file (MP4, under 25 MB)'
+        label: '…or upload a video file (MP4, up to 500 MB)'
         widget: file
         required: false
-        hint: 'Only if the video is not on YouTube or Vimeo. The site cannot hold files over 25 MB; for a longer video, put it on YouTube (Unlisted is fine) and paste the link above instead.'
-        media_library: { config: { max_file_size: 26214400 } }
+        hint: 'Export as MP4 (H.264), 1080p, and name the file with only letters, numbers and dashes, like spec-ad.mp4. Bigger than 500 MB? Put it on YouTube (Unlisted is fine) and paste the link above instead.'
+        media_libraries: *video_storage
       - name: poster
         label: 'Thumbnail image (optional)'
         widget: image

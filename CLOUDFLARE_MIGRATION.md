@@ -30,6 +30,27 @@ This documents how the site is hosted and published after migrating off Netlify
 - **Editors must have a GitHub account with write access** to `tderoussel/derousselmedia`
   (add under repo → Settings → Collaborators). This replaced Netlify Identity.
 
+## Large videos (R2)
+The CMS uploads videos straight from the browser to the R2 bucket **`derousselmedia-media`**,
+up to 500 MB each. `cms-site/functions/media/[[path]].js` serves them at `/media/<file>`,
+because an R2 custom domain needs the DNS on Cloudflare and `r2.dev` is rate-limited.
+
+One-time setup by the owner of the Cloudflare account, **before this is merged** (without the
+bucket the deploy fails, and the live site stops updating):
+1. Dashboard → **R2** → turn it on (asks for a card; free up to 10 GB stored, no traffic fees).
+2. Create the bucket `derousselmedia-media`.
+3. Bucket → **Settings → CORS policy**:
+   ```json
+   [{ "AllowedOrigins": ["https://www.derousselmedia.com"],
+      "AllowedMethods": ["GET", "PUT", "DELETE", "HEAD"],
+      "AllowedHeaders": ["*"], "ExposeHeaders": ["ETag"], "MaxAgeSeconds": 3000 }]
+   ```
+4. **R2 → Manage API tokens** → create one with *Object Read & Write* for this bucket only.
+   The **Access Key ID** goes in `cms-site/public/admin/config.yml` (it is public by design).
+   The **Secret Access Key** never goes in the repo: Alex pastes it into the CMS once per browser.
+5. Compare `cms-site/wrangler.toml` with the Pages project's settings: once deployed, the file
+   replaces them. If the deploy is refused, `CLOUDFLARE_API_TOKEN` also needs R2 access.
+
 ## ⚠️ Important operational note
 The **Cloudflare dashboard does not render under browser automation** (its own bot
 protection blocks it). Manage Cloudflare here via the **`wrangler` CLI** and the
@@ -38,6 +59,6 @@ protection blocks it). Manage Cloudflare here via the **`wrangler` CLI** and the
 ## Loose ends / cleanup
 - The old **Netlify** site still exists (suspended). It no longer serves the domain;
   delete it when convenient to avoid confusion.
-- Per-file limit on Cloudflare Pages is **25 MiB** — the journalism reel (24.6 MB) is
-  close; host any larger video on YouTube/Vimeo (the CMS video field accepts URLs).
+- Per-file limit on Cloudflare Pages is **25 MiB**. It still applies to everything in the
+  repo (photos, `/assets/`). Uploaded videos go to R2 instead; see above.
 - The `netlify.toml` is retained only as a fallback record; Cloudflare ignores it.

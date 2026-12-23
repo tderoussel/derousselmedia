@@ -28,6 +28,7 @@ desktop.ini
 
 # Local caches used by build tooling
 .cache/
+.wrangler/
 .claude/
 # The original prompt that bootstrapped this work — not part of the deployable source.
 OVERNIGHT_PROMPT.md

@@ -1,0 +1,10 @@
+# Cloudflare Pages settings, read by `wrangler pages deploy` (.github/workflows/deploy.yml).
+# Once deployed, this file replaces the project's settings in the Cloudflare dashboard.
+name = "derousselmedia"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# Alex's uploaded videos. functions/media/[[path]].js serves them at /media/.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "derousselmedia-media"
