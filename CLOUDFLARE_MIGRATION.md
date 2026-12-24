@@ -35,7 +35,8 @@ The CMS uploads videos straight from the browser to the R2 bucket **`derousselme
 up to 500 MB each. `cms-site/functions/media/[[path]].js` serves them at `/media/<file>`,
 because an R2 custom domain needs the DNS on Cloudflare and `r2.dev` is rate-limited.
 
-One-time setup by the owner of the Cloudflare account, **before this is merged** (without the
+Set up on 2026-12-23 in the Cloudflare account that hosts the site; the key is named
+`derousselmedia-cms-video-uploads`. The steps, in case it ever has to be redone (without the
 bucket the deploy fails, and the live site stops updating):
 1. Dashboard → **R2** → turn it on (asks for a card; free up to 10 GB stored, no traffic fees).
 2. Create the bucket `derousselmedia-media`.
