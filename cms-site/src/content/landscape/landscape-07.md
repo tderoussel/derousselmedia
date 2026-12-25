@@ -1,8 +1,9 @@
 ---
-image: "/assets/landscape/landscape-07-md.jpg"
-alt: "The Martin Luther King Jr. Memorial seen through soft cherry blossoms, blue sky behind."
-span: "auto"
-order: 60
+image: /uploads/D59A6799 (1).jpg
+alt: The Capitol, seen from a car mirror, in a side street in downtown DC.
+caption: ''
+span: auto
+order: 47
 hasResponsiveVariants: true
 width: 6000
 height: 4000
