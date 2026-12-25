@@ -1,7 +1,7 @@
 ---
-image: /assets/sports/sports-03-md.jpg
-alt: Black-and-white portrait of a George Mason track athlete sitting on the
-  track after a race, head in hand.
+image: /uploads/D59A7524-2 (1).jpg
+alt: George Mason soccer player prays prior to kickoff.
+caption: ''
 span: auto
 order: 70
 hasResponsiveVariants: true
