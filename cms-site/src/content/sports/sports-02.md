@@ -1,5 +1,5 @@
 ---
-image: /uploads/D59A8564.jpg
+image: /uploads/D59A8564 (1).jpg
 alt: Coach overlooks team huddle prior to kickoff.
 caption: ''
 span: wide
