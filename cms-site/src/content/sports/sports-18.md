@@ -1,7 +1,8 @@
 ---
-image: "/assets/sports/sports-18-md.jpg"
-alt: "Backlit profile portrait of a George Mason athlete in a yellow singlet, late-day sun flaring across the frame."
-span: "auto"
+image: /uploads/D59A0734-2.jpg
+alt: George Mason basketball player dunks the ball mid-game versus Morgan State.
+caption: ''
+span: auto
 order: 200
 hasResponsiveVariants: true
 width: 2713
